@@ -23,7 +23,58 @@ section{padding:82px 0}.eyebrow{font:10px Arial,sans-serif;letter-spacing:3px;te
 .episodes{background:#1d1812;border-top:1px solid #ffffff10;border-bottom:1px solid #ffffff10}.episode-row{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;border-bottom:1px solid #ffffff18}.episode-row:last-child{border:0}.episode-row h3{font-size:20px;margin:0 0 7px}.episode-row p{font:13px Arial,sans-serif;color:var(--muted);margin:0}.tag{border:1px solid var(--line);padding:7px 10px;color:var(--gold);font:10px Arial,sans-serif;letter-spacing:1px;white-space:nowrap}
 .donate{background:radial-gradient(ellipse at 50% 0%,#57432a55,transparent 60%);text-align:center}.donate .intro{margin:0 auto}.amounts{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:28px 0 16px}.amount{background:transparent;border:1px solid var(--line);color:var(--paper);padding:13px 20px;cursor:pointer;font:14px Arial,sans-serif}.amount.active,.amount:hover{background:var(--gold);color:#1b150e;border-color:var(--gold)}.custom{width:160px;background:#211b15;border:1px solid var(--line);padding:13px;color:var(--paper);font:14px Arial,sans-serif}.fine{font:11px/1.6 Arial,sans-serif;color:#998a73;max-width:520px;margin:18px auto 0}
 .ledger{max-width:700px;margin:32px auto 0;border:1px solid var(--line);padding:24px;background:#1d1812;text-align:left}.ledger h3{color:var(--gold);font-size:23px;margin:0 0 16px}.ledger-line{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed #ffffff22;font:13px Arial,sans-serif;color:#c8b99f}.ledger-line:last-child{border:0}
-footer{padding:30px 0;border-top:1px solid #ffffff18;color:#8f816d;font:11px Arial,sans-serif}.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer{/* DOSARE PERSONAJE */
+.characters{
+  background:#17130f;
+  border-top:1px solid #ffffff15;
+}
+.character-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
+  margin-top:35px;
+}
+.character{
+  background:linear-gradient(145deg,#292118,#1e1913);
+  border:1px solid #5c4930;
+  padding:25px;
+}
+.character-number{
+  color:var(--gold);
+  font:11px Arial,sans-serif;
+  letter-spacing:3px;
+}
+.character h3{
+  font-size:29px;
+  margin:18px 0 8px;
+}
+.character-role{
+  color:var(--gold);
+  font:11px Arial,sans-serif;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+.character p{
+  color:var(--muted);
+  font:14px/1.7 Arial,sans-serif;
+}
+.character details{
+  border-top:1px solid #ffffff20;
+  margin-top:20px;
+  padding-top:15px;
+}
+.character summary{
+  color:var(--gold);
+  cursor:pointer;
+  font:12px Arial,sans-serif;
+  letter-spacing:1px;
+}
+.character details p{
+  margin-top:16px;
+}
+@media(max-width:700px){
+  .character-grid{grid-template-columns:1fr}
+}padding:30px 0;border-top:1px solid #ffffff18;color:#8f816d;font:11px Arial,sans-serif}.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .modal{display:none;position:fixed;inset:0;background:#000b;z-index:10;place-items:center;padding:20px}.modal.show{display:grid}.modalbox{max-width:420px;width:100%;background:#241d15;border:1px solid var(--gold);padding:28px;text-align:center}.modalbox h3{font-size:26px;margin:0 0 12px}.modalbox p{font:14px/1.6 Arial,sans-serif;color:var(--muted)}.close{margin-top:16px}
 @media(max-width:700px){.navlinks{display:none;position:absolute;top:68px;left:0;right:0;background:#17130f;padding:18px 22px;flex-direction:column;border-bottom:1px solid var(--line)}.navlinks.open{display:flex}.menu{display:block}.hero{min-height:650px}.grid{grid-template-columns:1fr}.card{min-height:150px}section{padding:64px 0}.episode-row{align-items:flex-start}.episode-row .tag{font-size:9px}.note{margin-top:42px}}
 </style>
