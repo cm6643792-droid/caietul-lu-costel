@@ -1,108 +1,54 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ro">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#17130f">
-<title>Caietul lu' Costel — Intră în poveste</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#15120f">
+<meta name="description" content="Caietul lu' Costel — intră în universul serialului DE LA ZERO. Episoade, personaje și alegeri.">
+<title>Caietul lu' Costel — DE LA ZERO</title>
 <style>
-:root{--bg:#17130f;--panel:#211b15;--paper:#e9ddc3;--muted:#b7a88e;--gold:#c9a96b;--line:#5c4930}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--paper);font-family:Georgia,'Times New Roman',serif}
-a{color:inherit;text-decoration:none}.wrap{width:min(1100px,calc(100% - 36px));margin:auto}
-header{position:sticky;top:0;z-index:5;background:#17130feF;border-bottom:1px solid #ffffff18;backdrop-filter:blur(12px)}
-.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-size:18px;letter-spacing:2px;color:var(--gold);font-weight:bold}.navlinks{display:flex;gap:22px;font:13px Arial,sans-serif;color:#d4c7af}.navlinks a:hover{color:var(--gold)}
-.menu{display:none;background:none;border:1px solid var(--line);color:var(--paper);padding:8px 11px;border-radius:8px}
-.hero{min-height:690px;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;padding:70px 0;background:radial-gradient(ellipse at 50% 40%,#55402766,transparent 58%),linear-gradient(180deg,#17130f,#1d1711)}
-.hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 70px,#ffffff04 71px 72px);pointer-events:none}
-.stamp{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:8px 14px;letter-spacing:3px;font:10px Arial,sans-serif;text-transform:uppercase;transform:rotate(-2deg);margin-bottom:26px}
-.hero h1{font-size:clamp(43px,9vw,88px);line-height:.95;letter-spacing:2px;margin:0 auto 20px;max-width:850px;text-shadow:0 8px 30px #000}.hero h1 span{color:var(--gold);display:block}.hero p{font-size:18px;line-height:1.6;color:#c7b99f;max-width:560px;margin:0 auto 30px}
-.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 22px;background:var(--gold);color:#1b150e;border:0;border-radius:3px;font:bold 12px Arial,sans-serif;letter-spacing:1.4px;text-transform:uppercase;cursor:pointer;transition:.2s}.btn:hover{background:#e0c58f;transform:translateY(-2px)}.btn.outline{background:transparent;color:var(--paper);border:1px solid var(--line)}.btn.outline:hover{border-color:var(--gold);color:var(--gold)}
-.note{margin:54px auto 0;max-width:370px;padding:22px 24px;background:#e6d9bd;color:#30251a;box-shadow:0 18px 55px #0009;transform:rotate(-2deg);text-align:left;position:relative}.note:before{content:"";position:absolute;top:-9px;left:45%;width:70px;height:18px;background:#a98c5c99;transform:rotate(3deg)}.note small{font:10px Arial,sans-serif;letter-spacing:2px;color:#80643b}.note p{font-size:17px;line-height:1.5;color:#30251a;margin:12px 0 0}
-section{padding:82px 0}.eyebrow{font:10px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:12px}.section-title{font-size:clamp(30px,5vw,48px);margin:0 0 16px}.intro{max-width:620px;color:var(--muted);font:15px/1.7 Arial,sans-serif}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}.card{background:linear-gradient(145deg,#292118,#1e1913);border:1px solid #ffffff14;padding:25px;min-height:190px}.card .num{font:11px Arial,sans-serif;color:var(--gold);letter-spacing:2px}.card h3{font-size:24px;margin:20px 0 10px}.card p{font:14px/1.6 Arial,sans-serif;color:var(--muted);margin:0}
-.episodes{background:#1d1812;border-top:1px solid #ffffff10;border-bottom:1px solid #ffffff10}.episode-row{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;border-bottom:1px solid #ffffff18}.episode-row:last-child{border:0}.episode-row h3{font-size:20px;margin:0 0 7px}.episode-row p{font:13px Arial,sans-serif;color:var(--muted);margin:0}.tag{border:1px solid var(--line);padding:7px 10px;color:var(--gold);font:10px Arial,sans-serif;letter-spacing:1px;white-space:nowrap}
-.donate{background:radial-gradient(ellipse at 50% 0%,#57432a55,transparent 60%);text-align:center}.donate .intro{margin:0 auto}.amounts{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:28px 0 16px}.amount{background:transparent;border:1px solid var(--line);color:var(--paper);padding:13px 20px;cursor:pointer;font:14px Arial,sans-serif}.amount.active,.amount:hover{background:var(--gold);color:#1b150e;border-color:var(--gold)}.custom{width:160px;background:#211b15;border:1px solid var(--line);padding:13px;color:var(--paper);font:14px Arial,sans-serif}.fine{font:11px/1.6 Arial,sans-serif;color:#998a73;max-width:520px;margin:18px auto 0}
-.ledger{max-width:700px;margin:32px auto 0;border:1px solid var(--line);padding:24px;background:#1d1812;text-align:left}.ledger h3{color:var(--gold);font-size:23px;margin:0 0 16px}.ledger-line{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed #ffffff22;font:13px Arial,sans-serif;color:#c8b99f}.ledger-line:last-child{border:0}
-footer{/* DOSARE PERSONAJE */
-.characters{
-  background:#17130f;
-  border-top:1px solid #ffffff15;
-}
-.character-grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:18px;
-  margin-top:35px;
-}
-.character{
-  background:linear-gradient(145deg,#292118,#1e1913);
-  border:1px solid #5c4930;
-  padding:25px;
-}
-.character-number{
-  color:var(--gold);
-  font:11px Arial,sans-serif;
-  letter-spacing:3px;
-}
-.character h3{
-  font-size:29px;
-  margin:18px 0 8px;
-}
-.character-role{
-  color:var(--gold);
-  font:11px Arial,sans-serif;
-  letter-spacing:2px;
-  text-transform:uppercase;
-}
-.character p{
-  color:var(--muted);
-  font:14px/1.7 Arial,sans-serif;
-}
-.character details{
-  border-top:1px solid #ffffff20;
-  margin-top:20px;
-  padding-top:15px;
-}
-.character summary{
-  color:var(--gold);
-  cursor:pointer;
-  font:12px Arial,sans-serif;
-  letter-spacing:1px;
-}
-.character details p{
-  margin-top:16px;
-}
-@media(max-width:700px){
-  .character-grid{grid-template-columns:1fr}
-}padding:30px 0;border-top:1px solid #ffffff18;color:#8f816d;font:11px Arial,sans-serif}.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.modal{display:none;position:fixed;inset:0;background:#000b;z-index:10;place-items:center;padding:20px}.modal.show{display:grid}.modalbox{max-width:420px;width:100%;background:#241d15;border:1px solid var(--gold);padding:28px;text-align:center}.modalbox h3{font-size:26px;margin:0 0 12px}.modalbox p{font:14px/1.6 Arial,sans-serif;color:var(--muted)}.close{margin-top:16px}
-@media(max-width:700px){.navlinks{display:none;position:absolute;top:68px;left:0;right:0;background:#17130f;padding:18px 22px;flex-direction:column;border-bottom:1px solid var(--line)}.navlinks.open{display:flex}.menu{display:block}.hero{min-height:650px}.grid{grid-template-columns:1fr}.card{min-height:150px}section{padding:64px 0}.episode-row{align-items:flex-start}.episode-row .tag{font-size:9px}.note{margin-top:42px}}
+:root{--bg:#15120f;--panel:#201a14;--panel2:#292117;--paper:#eee2ca;--muted:#b7a88f;--gold:#c9a568;--line:#57452e;--red:#8d4937}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{margin:0;background:var(--bg);color:var(--paper);font-family:Georgia,'Times New Roman',serif}a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(1120px,calc(100% - 38px));margin:auto}
+header{position:sticky;top:0;z-index:10;background:#15120fee;border-bottom:1px solid #ffffff18;backdrop-filter:blur(14px)}.nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font:bold 14px Arial,sans-serif;letter-spacing:2px;color:var(--gold)}.links{display:flex;align-items:center;gap:22px;font:11px Arial,sans-serif;letter-spacing:1.2px}.links a{color:#d5c8b1}.links a:hover{color:var(--gold)}.menu{display:none;background:none;border:1px solid var(--line);border-radius:3px;color:var(--paper);padding:9px 12px}
+.hero{min-height:690px;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;padding:76px 0;background:radial-gradient(ellipse at 50% 35%,#60472866,transparent 58%),linear-gradient(180deg,#17130f,#211910)}.hero:before{content:"";position:absolute;inset:0;opacity:.5;background:repeating-linear-gradient(90deg,transparent 0 84px,#ffffff05 85px 86px),linear-gradient(0deg,#15120f,transparent 35%,#15120f)}.hero-inner{position:relative}.stamp{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:9px 15px;font:10px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;transform:rotate(-2deg);margin-bottom:28px}.hero h1{font-size:clamp(44px,9vw,92px);line-height:.9;letter-spacing:2px;margin:0 0 24px;text-shadow:0 10px 40px #000}.hero h1 span{display:block;color:var(--gold)}.hero p{max-width:570px;margin:0 auto 30px;color:#cbbda4;font-size:18px;line-height:1.65}.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 21px;background:var(--gold);color:#1b150e;border:1px solid var(--gold);border-radius:2px;font:bold 11px Arial,sans-serif;letter-spacing:1.3px;text-transform:uppercase;cursor:pointer}.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}.btn.ghost{background:transparent;color:var(--paper);border-color:var(--line)}.paper-note{max-width:390px;margin:52px auto 0;padding:22px 25px;background:#e8dcc1;color:#30251a;text-align:left;transform:rotate(-1.5deg);box-shadow:0 18px 55px #0009}.paper-note small{font:10px Arial,sans-serif;letter-spacing:2px;color:#80643b}.paper-note p{font-size:17px;line-height:1.5;color:#30251a;margin:12px 0 0}
+section{padding:82px 0}.eyebrow{font:10px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:13px}.heading{font-size:clamp(31px,5vw,49px);margin:0 0 17px}.intro{max-width:690px;color:var(--muted);font:15px/1.8 Arial,sans-serif}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}.tile,.character,.episode,.vote-box,.ledger{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid #ffffff16}.tile{padding:25px;min-height:185px}.num{font:10px Arial,sans-serif;letter-spacing:2px;color:var(--gold)}.tile h3{font-size:24px;margin:22px 0 10px}.tile p,.character p,.episode p{font:14px/1.7 Arial,sans-serif;color:var(--muted);margin:0}
+.characters{background:#191510;border-block:1px solid #ffffff12}.character-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:32px}.character{padding:25px;position:relative;overflow:hidden}.character:after{content:attr(data-mark);position:absolute;right:14px;top:-25px;color:#ffffff08;font:bold 100px Georgia;pointer-events:none}.character .role{font:10px Arial,sans-serif;letter-spacing:2px;color:var(--gold);text-transform:uppercase}.character h3{font-size:29px;margin:12px 0}.character details{margin-top:18px;border-top:1px solid #ffffff1b;padding-top:14px}.character summary{font:11px Arial,sans-serif;letter-spacing:1px;color:var(--gold);cursor:pointer}.character details p{margin-top:13px}
+.episodes{background:#1b1712;border-bottom:1px solid #ffffff12}.episode-list{margin-top:30px}.episode{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px;margin-bottom:12px}.episode h3{font-size:20px;margin:0 0 7px}.tag{flex-shrink:0;border:1px solid var(--line);padding:8px 10px;color:var(--gold);font:9px Arial,sans-serif;letter-spacing:1.3px}
+.vote-section{background:radial-gradient(ellipse at 50% 0%,#57432a44,transparent 60%)}.vote-box{max-width:760px;padding:28px;margin-top:28px}.vote-box h3{font-size:25px;margin:0 0 8px}.vote-box>p{font:13px/1.6 Arial,sans-serif;color:var(--muted)}.choice{display:flex;align-items:flex-start;gap:12px;padding:16px;margin-top:10px;border:1px solid #ffffff20;background:#17130f;cursor:pointer}.choice:has(input:checked){border-color:var(--gold);background:#342818}.choice input{accent-color:var(--gold);margin-top:3px}.choice strong{display:block;font:12px Arial,sans-serif;letter-spacing:1px;color:var(--gold);margin-bottom:5px}.choice span{font:13px/1.5 Arial,sans-serif;color:#d4c7b1}.vote-result{margin-top:14px;color:var(--gold);font:12px Arial,sans-serif;min-height:18px}.fine{font:11px/1.7 Arial,sans-serif;color:#97896f}
+.support{text-align:center}.support .intro{margin:0 auto}.amounts{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:27px 0 17px}.amount{padding:12px 17px;border:1px solid var(--line);background:transparent;color:var(--paper);cursor:pointer;font:13px Arial,sans-serif}.amount.active,.amount:hover{background:var(--gold);color:#1b150e;border-color:var(--gold)}.custom{width:160px;padding:12px;background:var(--panel);border:1px solid var(--line);color:var(--paper)}.ledger{max-width:720px;margin:30px auto 0;padding:25px}.ledger h3{font-size:23px;color:var(--gold);margin:0 0 15px}.ledger-line{display:flex;justify-content:space-between;gap:15px;padding:13px 0;border-bottom:1px dashed #ffffff25;font:12px Arial,sans-serif;color:#cbbda4}.ledger-line:last-child{border:0}
+footer{padding:30px 0;border-top:1px solid #ffffff18;color:#91836e;font:11px Arial,sans-serif}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.modal{display:none;position:fixed;inset:0;background:#000c;z-index:20;place-items:center;padding:20px}.modal.show{display:grid}.modalbox{max-width:430px;width:100%;padding:28px;background:#241d15;border:1px solid var(--gold);text-align:center}.modalbox h3{font-size:25px;margin:0 0 12px}.modalbox p{font:14px/1.7 Arial,sans-serif;color:var(--muted)}
+@media(max-width:760px){.menu{display:block}.links{display:none;position:absolute;top:70px;left:0;right:0;padding:20px;background:#15120f;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.links.open{display:flex}.hero{min-height:640px}.three{grid-template-columns:1fr}.tile{min-height:0}.character-grid{grid-template-columns:1fr}section{padding:64px 0}.episode{align-items:flex-start;padding:18px}.episode h3{font-size:18px}.tag{font-size:8px}.paper-note{margin-top:42px}.vote-box{padding:20px}}
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="#">CAIETUL LU' COSTEL</a><button class="menu" id="menuBtn" aria-label="Deschide meniul">MENIU</button><nav class="navlinks" id="navlinks"><a href="#univers">UNIVERS</a><a href="#episoade">EPISOADE</a><a href="#sustine">SUSȚINE</a><a href="#registru">REGISTRU</a></nav></div></header>
+<header><div class="wrap nav"><a class="brand" href="#">CAIETUL LU' COSTEL</a><button class="menu" id="menuBtn" aria-expanded="false">MENIU</button><nav class="links" id="navlinks"><a href="#univers">UNIVERS</a><a href="#personaje">PERSONAJE</a><a href="#episoade">EPISOADE</a><a href="#alegeri">ALEGERI</a><a href="#sustine">SUSȚINE</a><a href="#registru">REGISTRU</a></nav></div></header>
 <main>
-<section class="hero"><div class="wrap"><div class="stamp">Acces în universul poveștii</div><h1>CAIETUL <span>LU' COSTEL</span></h1><p>Unele povești se spun. Altele se țin ascunse între paginile unui caiet.</p><a class="btn" href="#univers">Deschide caietul</a><div class="note"><small>NOTĂ DIN CAIET · PAGINA 001</small><p>„Ai grijă ce întrebi. Unele răspunsuri schimbă tot ce urmează.”</p></div></div></section>
-<section id="univers"><div class="wrap"><div class="eyebrow">Dincolo de copertă</div><h2 class="section-title">Intră în univers.</h2><p class="intro">Un serial animat creat cu AI, personaje cu secrete și decizii care pot schimba direcția poveștii. Aici găsești tot ce ține de lumea lui Mihai și a celor din jurul lui.</p><div class="grid">
-<article class="card"><div class="num">01 / DOSARE</div><h3>Personajele</h3><p>Descoperă personajele, legăturile dintre ele și dosarele care se completează pe parcurs.</p></article>
-<article class="card"><div class="num">02 / ARHIVĂ</div><h3>Episoadele</h3><p>Revino la episoadele publicate și urmărește povestea în ordinea ei.</p></article>
-<article class="card"><div class="num">03 / ALEGERI</div><h3>Tu decizi</h3><p>Votează când apare o alegere și ajută comunitatea să decidă ce urmează.</p></article>
+<section class="hero"><div class="wrap hero-inner"><div class="stamp">Acces în universul poveștii</div><h1>CAIETUL <span>LU' COSTEL</span></h1><p>Unele povești se spun. Altele se țin ascunse între paginile unui caiet.</p><div class="actions"><a class="btn" href="#univers">Deschide caietul</a><a class="btn ghost" href="#episoade">Vezi episoadele</a></div><div class="paper-note"><small>NOTĂ DIN CAIET · PAGINA 001</small><p>„Ai grijă ce întrebi. Unele răspunsuri schimbă tot ce urmează.”</p></div></div></section>
+<section id="univers"><div class="wrap"><div class="eyebrow">Dincolo de copertă</div><h2 class="heading">Intră în univers.</h2><p class="intro">DE LA ZERO este o poveste animată despre începuturi, alegeri și oameni care ascund mai mult decât lasă să se vadă. Urmărește drumul lui Mihai și descoperă treptat lumea care se deschide în jurul lui.</p><div class="three"><article class="tile"><div class="num">01 / DOSARE</div><h3>Personajele</h3><p>Fiecare om are o poveste. Unele dosare sunt încă incomplete.</p></article><article class="tile"><div class="num">02 / ARHIVĂ</div><h3>Episoadele</h3><p>Ține firul poveștii și revino la capitolele publicate.</p></article><article class="tile"><div class="num">03 / ALEGERI</div><h3>Tu decizi</h3><p>La anumite răscruci, comunitatea poate vota direcția poveștii.</p></article></div></div></section>
+<section class="characters" id="personaje"><div class="wrap"><div class="eyebrow">Dosare de personaje</div><h2 class="heading">Cei din caiet.</h2><p class="intro">Informațiile se dezvăluie pe măsură ce povestea înaintează. Unele lucruri rămân, deocamdată, între pagini.</p><div class="character-grid">
+<article class="character" data-mark="M"><div class="num">DOSAR 001</div><div class="role">Personaj principal</div><h3>Mihai</h3><p>Un tânăr care încearcă să o ia de la zero după ce își pierde locul de muncă.</p><details><summary>DESCHIDE DOSARUL</summary><p>În loc să renunțe, Mihai încearcă să transforme o idee veche într-un nou început. Dar întâlnirile neașteptate îi schimbă planurile.</p></details></article>
+<article class="character" data-mark="C"><div class="num">DOSAR 002</div><div class="role">Vecinul de la etajul patru</div><h3>Costel</h3><p>Un om cu influență în cartier, greu de citit și cu legături care nu sunt la vedere.</p><details><summary>DESCHIDE DOSARUL</summary><p>Costel știe mai multe decât spune. Numele lui apare acolo unde lucrurile devin complicate.</p></details></article>
+<article class="character" data-mark="T"><div class="num">DOSAR 003</div><div class="role">Apariție misterioasă</div><h3>Tudor</h3><p>Bărbatul în palton deschis la culoare care îi face lui Mihai o propunere neașteptată.</p><details><summary>DESCHIDE DOSARUL</summary><p>Calm, calculat și greu de descifrat. O carte neagră cu o coroană aurie pare să fie doar începutul.</p></details></article>
+<article class="character" data-mark="I"><div class="num">DOSAR 004</div><div class="role">O întâlnire neașteptată</div><h3>Irina</h3><p>Intră în poveste prin mica afacere cu mâncare a lui Mihai.</p><details><summary>DESCHIDE DOSARUL</summary><p>Un gest simplu poate schimba ziua cuiva. Irina observă ceva în Mihai ce alții trec cu vederea.</p></details></article>
+<article class="character" data-mark="M"><div class="num">DOSAR 005</div><div class="role">Familie</div><h3>Mama lui Mihai</h3><p>Prezență importantă în viața lui Mihai și una dintre puținele ancore ale lumii lui de dinainte.</p><details><summary>DESCHIDE DOSARUL</summary><p>În spatele grijilor de zi cu zi se află dorința de a-și vedea copilul bine.</p></details></article>
 </div></div></section>
-<section class="episodes" id="episoade"><div class="wrap"><div class="eyebrow">Arhiva caietului</div><h2 class="section-title">Episoadele</h2><p class="intro">Povestea continuă, pagină după pagină. Linkurile către episoade vor fi adăugate aici.</p><div style="margin-top:28px"><div class="episode-row"><div><h3>DE LA ZERO — Episodul 1</h3><p>Începutul poveștii lui Mihai.</p></div><span class="tag">ÎN CURÂND</span></div><div class="episode-row"><div><h3>Următorul capitol</h3><p>O nouă pagină urmează să fie scrisă.</p></div><span class="tag">BLOCAT</span></div></div></div></section>
-<section class="donate" id="sustine"><div class="wrap"><div class="eyebrow">Ajută povestea să continue</div><h2 class="section-title">Lasă-ți semnătura în caiet.</h2><p class="intro">Dacă îți place universul, îl poți susține cu o contribuție. Fiecare susținător poate alege dacă dorește să apară în registrul caietului.</p><div class="amounts"><button class="amount active" data-value="5">5 RON</button><button class="amount" data-value="10">10 RON</button><button class="amount" data-value="25">25 RON</button><button class="amount" data-value="50">50 RON</button><input class="custom" id="customAmount" type="number" min="1" placeholder="Altă sumă (RON)"></div><button class="btn" id="donateBtn">Susține povestea</button><p class="fine">Donațiile nu sunt încă activate. Pentru plăți reale trebuie conectat un procesator de plăți și publicate informațiile necesare despre beneficiar, termeni și confidențialitate. Nu introduce date bancare pe această versiune demonstrativă.</p></div></section>
-<section id="registru"><div class="wrap"><div class="eyebrow">Numele rămân între pagini</div><h2 class="section-title" style="text-align:center">Registrul susținătorilor</h2><p class="intro" style="text-align:center;margin:auto">Un loc pentru cei care aleg să sprijine proiectul și vor să-și lase numele în caiet.</p><div class="ledger"><h3>Din caietul lui Costel</h3><div class="ledger-line"><span>Locul 001</span><span>Primul susținător — în curând</span></div><div class="ledger-line"><span>Locul 002</span><span>Următorul nume poate fi al tău</span></div><div class="ledger-line"><span>Locul 003</span><span>Pagina încă se scrie…</span></div></div></div></section>
+<section class="episodes" id="episoade"><div class="wrap"><div class="eyebrow">Arhiva caietului</div><h2 class="heading">Episoadele.</h2><p class="intro">Aici va fi arhiva oficială a serialului. Linkurile către materialele video vor fi adăugate când sunt disponibile.</p><div class="episode-list"><article class="episode"><div><div class="num">SEZONUL 1 · CAPITOLUL 01</div><h3>DE LA ZERO — Episodul 1</h3><p>Un început pierdut, o idee veche și o întâlnire care schimbă regulile.</p></div><span class="tag">LINK VIDEO ÎN AȘTEPTARE</span></article></div><p class="fine">Nu am introdus linkuri inventate. Arhiva va fi completată cu materialele oficiale.</p></div></section>
+<section class="vote-section" id="alegeri"><div class="wrap"><div class="eyebrow">Alegerea comunității</div><h2 class="heading">Tu ce ai face?</h2><p class="intro">Episodul 1 · Partea 1E. Alege direcția pe care ai fi vrut să o urmeze Mihai.</p><div class="vote-box"><h3>Ce face Mihai?</h3><p>Alege o singură variantă:</p><label class="choice"><input type="radio" name="vote" value="A"><span><strong>A — REFUZĂ</strong>Rămâne cu ce are.</span></label><label class="choice"><input type="radio" name="vote" value="B"><span><strong>B — IA BANII</strong>Merge singur la întâlnire.</span></label><label class="choice"><input type="radio" name="vote" value="C"><span><strong>C — ÎL SUNĂ PE COSTEL</strong>Îi spune totul.</span></label><button class="btn" id="voteBtn" style="margin-top:18px">Înregistrează alegerea</button><div class="vote-result" id="voteResult" aria-live="polite"></div><p class="fine">Notă: această demonstrație salvează alegerea doar pe dispozitivul tău. Nu este un sondaj public și nu centralizează voturile comunității.</p></div></div></section>
+<section class="support" id="sustine"><div class="wrap"><div class="eyebrow">Ajută povestea să continue</div><h2 class="heading">Lasă-ți semnătura în caiet.</h2><p class="intro">Dacă îți place universul DE LA ZERO, poți susține dezvoltarea lui. Sistemul de contribuții va fi activat doar după configurarea unei metode de plată sigure.</p><div class="amounts"><button class="amount active" data-value="5">5 RON</button><button class="amount" data-value="10">10 RON</button><button class="amount" data-value="25">25 RON</button><button class="amount" data-value="50">50 RON</button><input class="custom" id="customAmount" type="number" min="1" placeholder="Altă sumă (RON)"></div><button class="btn" id="donateBtn">Susține povestea</button><p class="fine">Donațiile nu sunt încă active. Nu introduce date bancare aici. Pentru activare trebuie configurat un procesator de plăți și informațiile reale ale beneficiarului.</p></div></section>
+<section id="registru"><div class="wrap"><div class="eyebrow" style="text-align:center">Numele rămân între pagini</div><h2 class="heading" style="text-align:center">Registrul susținătorilor</h2><p class="intro" style="text-align:center;margin:auto">Un loc pentru cei care aleg să sprijine proiectul și doresc să-și lase numele în caiet.</p><div class="ledger"><h3>Din caietul lui Costel</h3><div class="ledger-line"><span>Locul 001</span><span>Primul susținător — în curând</span></div><div class="ledger-line"><span>Locul 002</span><span>Pagina încă se scrie…</span></div><div class="ledger-line"><span>Locul 003</span><span>Loc rezervat poveștii care urmează</span></div></div></div></section>
 </main>
-<footer><div class="wrap foot"><span>© 2026 CAIETUL LU' COSTEL</span><span>Un proiect de povești AI. Personaje și univers fictive.</span></div></footer>
-<div class="modal" id="modal"><div class="modalbox"><h3>Pagina aceasta încă se scrie.</h3><p>Am pregătit locul pentru susținere. Înainte de a primi donații reale, trebuie conectată o metodă de plată și configurat registrul susținătorilor.</p><button class="btn close" id="closeModal">Am înțeles</button></div></div>
+<footer><div class="wrap foot"><span>© 2026 CAIETUL LU' COSTEL</span><span>DE LA ZERO · Univers fictiv, serial animat.</span></div></footer>
+<div class="modal" id="modal"><div class="modalbox"><h3>Susținerea nu este încă activă.</h3><p>Pagina este pregătită vizual, dar plățile reale necesită conectarea unui procesator de plăți și configurarea datelor beneficiarului.</p><button class="btn" id="closeModal">Am înțeles</button></div></div>
 <script>
 const menuBtn=document.getElementById('menuBtn'),nav=document.getElementById('navlinks');
-menuBtn.addEventListener('click',()=>nav.classList.toggle('open'));
-nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+menuBtn.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');}));
 document.querySelectorAll('.amount').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.amount').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('customAmount').value='';}));
 document.getElementById('customAmount').addEventListener('input',()=>document.querySelectorAll('.amount').forEach(x=>x.classList.remove('active')));
 const modal=document.getElementById('modal');
 document.getElementById('donateBtn').addEventListener('click',()=>modal.classList.add('show'));
 document.getElementById('closeModal').addEventListener('click',()=>modal.classList.remove('show'));
-modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show');});
+document.getElementById('voteBtn').addEventListener('click',()=>{const selected=document.querySelector('input[name="vote"]:checked');const result=document.getElementById('voteResult');if(!selected){result.textContent='Alege o variantă înainte să continui.';return;}try{localStorage.setItem('caietul-costel-vot-ep1-1e',selected.value);result.textContent='Alegerea ta ('+selected.value+') a fost salvată pe acest dispozitiv.';}catch(e){result.textContent='Alegerea ta: '+selected.value+'. Salvarea locală nu este disponibilă în acest browser.';}});
 </script>
 </body></html>
